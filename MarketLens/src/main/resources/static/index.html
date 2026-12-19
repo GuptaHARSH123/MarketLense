@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MarketLens – NSE stock analysis</title>
+    <meta name="description" content="Type an NSE symbol and get a buy, hold or avoid call with entry, stop-loss and targets, based on price history and the latest news.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="top">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="wordmark">MarketLens</span>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h1>Check a stock before you trade it</h1>
+            <p class="lead">Enter an NSE symbol. MarketLens reads a year of price history and the latest news, then gives a buy, hold or avoid call with a ready entry, stop-loss and targets.</p>
+        </section>
+
+        <form id="form" class="query" novalidate>
+            <div class="field field-symbol">
+                <label for="symbol">NSE symbol</label>
+                <input id="symbol" name="symbol" type="text" placeholder="RELIANCE" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+            </div>
+            <div class="field">
+                <label for="capital">Capital (₹)</label>
+                <input id="capital" name="capital" type="number" inputmode="numeric" min="1000" step="1000" value="100000">
+            </div>
+            <div class="field">
+                <label for="risk">Risk per trade (%)</label>
+                <input id="risk" name="risk" type="number" inputmode="decimal" min="0.1" max="5" step="0.1" value="1">
+            </div>
+            <button id="submit" type="submit">Analyze stock</button>
+            <p class="form-note">Risk per trade is the most you are willing to lose if the stop-loss is hit. It decides how many shares the plan suggests.</p>
+        </form>
+
+        <p class="picks">
+            Try one:
+            <button type="button" class="pick" data-symbol="RELIANCE">RELIANCE</button>
+            <button type="button" class="pick" data-symbol="TCS">TCS</button>
+            <button type="button" class="pick" data-symbol="INFY">INFY</button>
+            <button type="button" class="pick" data-symbol="HDFCBANK">HDFCBANK</button>
+            <button type="button" class="pick" data-symbol="ITC">ITC</button>
+            <button type="button" class="pick" data-symbol="SBIN">SBIN</button>
+        </p>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <article id="result" class="result" hidden aria-busy="false">
+            <header class="r-head">
+                <div>
+                    <h2 id="r-symbol" tabindex="-1"></h2>
+                    <p class="muted"><span id="r-exchange"></span>. <span id="r-asof"></span></p>
+                </div>
+                <p class="r-price"><span id="r-price"></span> <span id="r-change" class="change"></span></p>
+            </header>
+
+            <section id="verdict" class="verdict" aria-labelledby="v-word">
+                <p id="v-word" class="verdict-word"></p>
+                <div class="verdict-body">
+                    <div class="conf">
+                        <div id="v-meter" class="conf-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Confidence"><span id="v-bar"></span></div>
+                        <p id="v-conf" class="muted"></p>
+                    </div>
+                    <p id="v-summary" class="summary"></p>
+                    <p id="v-warning" class="notice" hidden></p>
+                </div>
+            </section>
+
+            <section class="plan">
+                <div>
+                    <h3>Price levels</h3>
+                    <svg id="ladder" class="ladder" role="img" aria-label="Price levels from stop-loss to the highest target"></svg>
+                </div>
+                <div>
+                    <h3>Trade plan</h3>
+                    <dl id="plan-list" class="rows"></dl>
+                </div>
+            </section>
+
+            <section class="two">
+                <div>
+                    <h3>Why the analyst says this</h3>
+                    <ul id="reasons" class="bullets"></ul>
+                </div>
+                <div>
+                    <h3>What could go wrong</h3>
+                    <ul id="risks" class="bullets"></ul>
+                </div>
+            </section>
+
+            <section class="two">
+                <div>
+                    <h3>Next trading day</h3>
+                    <p id="nextday"></p>
+                </div>
+                <div>
+                    <h3>When to exit</h3>
+                    <p id="exit"></p>
+                </div>
+            </section>
+
+            <section>
+                <h3>Indicators</h3>
+                <dl id="tech-list" class="rows rows-wide"></dl>
+            </section>
+
+            <section>
+                <h3>News the analyst read</h3>
+                <p id="news-tone" class="muted"></p>
+                <ul id="news" class="news"></ul>
+            </section>
+
+            <p id="disclaimer" class="disclaimer"></p>
+        </article>
+    </main>
+
+    <footer class="foot">
+        <p>MarketLens is a learning project, not investment advice. Prices come from Yahoo Finance and news from Google News, so they can be delayed or incomplete.</p>
+        <p><a href="https://github.com/YOUR-USERNAME/marketlens" target="_blank" rel="noopener noreferrer">View the source code on GitHub</a></p>
+    </footer>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
