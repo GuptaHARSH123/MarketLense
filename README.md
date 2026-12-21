@@ -3,7 +3,7 @@
 AI-powered stock insight app. Enter a company name, and MarketLens fetches
 the latest news, retrieves related context from a vector database, and uses
 Gemini to summarize sentiment, positives and risks.
-
+live link : https://marketlense.onrender.com/
  
 
 > Educational project only. Not financial advice.
